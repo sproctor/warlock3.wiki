@@ -4,17 +4,21 @@ Warlock 3 has changed some aspects of the Warlock Scripting Language. Most of th
 
 The biggest incompatible change is the removal of the $ variable prefix for local variables. All variables now share the same namespace and are prefixed with %.
 
-The `%()` syntax has been removed. This was mainly useful for building a facsimile of arrays. I may re-add it, but to support the full expression syntax would be a bit complicated. Most of this functionality can be replaces with the new command `MapAdd` and `%{variableName["key"]}`
+The `%()` syntax has been removed. This was mainly useful for building a facsimile of arrays. Can be replaced with `%{variables[%foo]}`
 
-The "instant" keyword has been removed and all commands except "put" and "move" are instantaneous. This is a minor incompatibility with SF scripts. In practice, you shouldn't notice any negative issues from this. If you do, "wait" and "pause" can be used to work around the issue.
+The "instant" keyword has been removed and all commands except "pause", "put", and "move" are instantaneous. This is a minor incompatibility with SF scripts. In practice, you shouldn't notice any negative issues from this. If you do, "wait" and "pause" can be used to work around the issue.
 
 The "action" command has been removed. This was originally added for compatibility with Genie scripts. I'm no longer considering adding compatibility with Genie scripts, and "action" was the largest source of bugs in the old scripting engine. "AddTextListener" has been added to replace some of the functionality that "action" provided.
 
-The status commands have been removed, which included "getcomponent", "getstatus", "gettime", "gettitle", and "getvital". These will eventually be replaced by variables, but this is not yet implemented.
+The status commands have been removed, which included "getcomponent", "getstatus", "gettime", "gettitle", and "getvital". `getcomponent` is replaced by `%components`, `getstatus` and `getvital` are replaced by `%properties`.
+
+The special variables `%roundtime`, `%lhand`, `%rhand`, and `%spell` have been removed. The values can be found in `%properties` (rhand is now right, and lhand is now left). The special variables `%roomdesc`, `%roomexits`, `%roomplayers`, and `%roomobjects` have been removed, their values can now be found in `%components`. `%monstercount`, `%lastcommand`, and `%character` have been removed and do not yet have replacements.
 
 ## Additions
 
 You can now put arbitrary expressions anywhere in your script using `%{}`. For instance, `setVariable sum %{a + b}`.
+
+You can now create maps (a mapping of a string to a value). `mapadd variableName key value`
 
 ## Porting
 
@@ -72,4 +76,18 @@ With:
 echo Health: %{properties["health"]}
 echo Mana: %{properties["mana"]}
 if properties contains "hidden" then echo You are hidden
+```
+
+Replace:
+```
+instant setVariable attempting 1
+instant put play lyre
+instant pause 5
+```
+
+With:
+```
+setVariable attempting 1
+send play lyre
+delay 5
 ```
