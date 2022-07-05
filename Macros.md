@@ -14,9 +14,10 @@ There are a few special commands that can be used by putting them in {}s. Like "
 
 Commands:
 
-* copy - copies the contents of the entry box to the clipboard
-* paste - append contents of the clipboard to the entry box
+* copy - copies the currently selected text to the clipboard (currently only works with entry box, to copy text from the game, highlight the text, right click and select copy)
+* paste - insert contents of the clipboard to the entry box
 * prevhistory - Change the value of the entry box to the previous entry in the history stack
 * nexthistory - Change the value of the entry box to the next entry in the history stack
 * stopscript - Stops any running scripts
 * pausescript - Pauses or resumes any running scripts
+* repeatlast - Send the last command again
