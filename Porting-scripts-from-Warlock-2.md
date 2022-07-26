@@ -12,7 +12,7 @@ The "action" command has been removed. This was originally added for compatibili
 
 The status commands have been removed, which included "getcomponent", "getstatus", "gettime", "gettitle", and "getvital". `getcomponent` is replaced by `%components`, `getstatus` and `getvital` are replaced by `%properties`.
 
-The special variables `%roundtime`, `%lhand`, `%rhand`, and `%spell` have been removed. The values can be found in `%properties` (rhand is now right, and lhand is now left). The special variables `%roomdesc`, `%roomexits`, `%roomplayers`, and `%roomobjects` have been removed, their values can now be found in `%components`. `%monstercount`, `%lastcommand`, and `%character` have been removed and do not yet have replacements.
+The special variables `%roundtime`, `%lhand`, `%rhand`, and `%spell` have been removed. The values can be found in `%properties` (rhand is now right, and lhand is now left). The special variables `%roomdesc`, `%roomexits`, `%roomplayers`, and `%roomobjects` have been removed, their values can now be found in `%components`. `%lastcommand`, and `%character` have been removed and do not yet have replacements.
 
 ## Additions
 
