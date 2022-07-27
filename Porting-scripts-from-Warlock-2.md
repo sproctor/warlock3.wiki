@@ -8,11 +8,11 @@ The `%()` syntax has been removed. This was mainly useful for building a facsimi
 
 The "instant" keyword has been removed and all commands except "pause", "put", and "move" are instantaneous. This is a minor incompatibility with SF scripts. In practice, you shouldn't notice any negative issues from this. If you do, "wait" and "pause" can be used to work around the issue.
 
-The "action" command has been removed. This was originally added for compatibility with Genie scripts. I'm no longer considering adding compatibility with Genie scripts, and "action" was the largest source of bugs in the old scripting engine. "AddTextListener" has been added to replace some of the functionality that "action" provided.
+The "action" command has been removed. This was originally added for compatibility with Genie scripts. I'm no longer considering adding compatibility with Genie scripts, and "action" was the largest source of bugs in the old scripting engine. "AddTextListener" has been added to replace some of the functionality that "action" provided. "action" requires threading, and I'm not currently intending to add that to WSL scripts. If you need that functionality, it can be achieved with JS.
 
 The status commands have been removed, which included "getcomponent", "getstatus", "gettime", "gettitle", and "getvital". `getcomponent` is replaced by `%components`, `getstatus` and `getvital` are replaced by `%properties`.
 
-The special variables `%roundtime`, `%lhand`, `%rhand`, and `%spell` have been removed. The values can be found in `%properties` (rhand is now right, and lhand is now left). The special variables `%roomdesc`, `%roomexits`, `%roomplayers`, and `%roomobjects` have been removed, their values can now be found in `%components`. `%lastcommand`, and `%character` have been removed and do not yet have replacements.
+The special variables `%roundtime`, `%lhand`, `%rhand`, `%spell`, and `%character` have been removed. The values can be found in `%properties` (rhand is now right, and lhand is now left). The special variables `%roomdesc`, `%roomexits`, `%roomplayers`, and `%roomobjects` have been removed, their values can now be found in `%components`. `%lastcommand` has been removed and does not have a replacement.
 
 ## Additions
 
