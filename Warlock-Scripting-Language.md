@@ -1,9 +1,7 @@
-# Warlock Scripting Language
-
-We call it WSL for Wizard Scripting Language or Warlock Scripting Language.
+We call it WSL for Wizard Scripting Language or Warlock Scripting Language, you decide.
 
 ## Overview
-Our scripting language is based very closely on the language from the Wizard and from Wrayth, with some additions and improvements.
+Our scripting language is designed to be a superset of the language from the Wizard and from Wrayth with some minor restrictions on variable names.
 
 ## Basics
 We've added a regex version of most matching commands. For the specifics of the regex syntax, see: https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html
@@ -39,10 +37,6 @@ Both echo statements would display "Hello, World."
 
 Variables can contain any characters. Variable names must start with a letter or underscore, and they can contain letters, underscores, periods, and digits.
 
-#### Concatenating variables:
-
-This is less necessary with Warlock 3, since we now have a dictionary variable type. See [[Concatenating Variables|example]] will demonstrate the concept.
-
 ### Labels
 
 You can start any line with a name follow by a ":" to label that line. On any like preceding or following that line, you can "goto" that line. Ex.
@@ -73,6 +67,14 @@ Functions are very much like labels. They are defined by labels, but instead of 
 The result of this would be printing "Hello, World." followed by "Good-bye".
 
 **IMPORTANT** See NOTE under [[#Matchre|Matchre]]
+
+### Conditions and expression
+
+    if <expression> then <command>
+
+If the expression evaluates to true, the command is run. Expressions are rather complicated so I'll just put the definition here and try to use them in the examples.
+
+   expression := conjunction ("or" conjunction)*
 
 ### Local Variables
 
