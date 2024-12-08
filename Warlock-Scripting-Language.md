@@ -503,6 +503,12 @@ Removes all text listeners associated with `name`.
 
 <code>save</code> stores <code><value></code> into <code>%s</code>.
 
+### send
+
+    send <string>
+
+Exactly the same `put` except does not wait for round time.
+
 ### setvariable
 
     setVariable <variableName> <value>
@@ -567,7 +573,7 @@ Halts execution until a prompt is received.
 * %r - variable modified by `random`
 * %rt - time remaining on the roundtime
 * %properties - map variable containing various changing elements. %properties["roundtime"] contains the current roundtime.
-* %components - map variable containing the stream components. %components["exp value"] contains the current value of the stream components for the exp of "value".
+* %components - map variable containing the stream components. %components["exp Appraisal"] contains the current value of the stream components for the exp of "Appraisal".
 
 <pre>
 [Mistwood Forest, Treetop]
