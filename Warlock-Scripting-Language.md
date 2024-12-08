@@ -238,7 +238,7 @@ Sends a message to the debug log with error priority level.
 
     gosub <label> <argument1> <argument2> .. <argumentN>
 
-`gosub` goes to the `<label>` and stores the first argument in `%1`, the second in `%2`, etc, and the entire list in `args` as a map.
+`gosub` goes to the `<label>` and stores the arguments in `args`. `argument` in `args[1]`, etc.
 
 If you want to pass multi word variables enclose them in quotes.
 
@@ -248,18 +248,16 @@ EG:
     Exit
 
     SUB_TEST:
-    ECHO %args
-    ECHO %arg1
-    ECHO %arg2
-    ECHO %arg3
-    ECHO %arg4
+    ECHO 1 = %args[1]
+    ECHO 2 = %args[2]
+    ECHO 3 = %args[3]
+    ECHO 4 = %args[4]
     return
 
-$0 = oneword "two words" "three long words" anotherword 
-$1 = oneword 
-$2 = two words 
-$3 = three long words 
-$4 = anotherword 
+1 = oneword 
+2 = two words 
+3 = three long words 
+4 = anotherword 
 
 When the function returns, all local variables are reverted to the values they contained before the `gosub`.
 
