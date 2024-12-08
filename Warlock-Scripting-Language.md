@@ -72,9 +72,17 @@ The result of this would be printing "Hello, World." followed by "Good-bye".
 
     if <expression> then <command>
 
-If the expression evaluates to true, the command is run. Expressions are rather complicated so I'll just put the definition here and try to use them in the examples.
+If the expression evaluates to true, the command is run. Expressions are rather complicated so I'll just put the definition here and try to use them in the examples. This is not a real definition, just an approximation. The actual definition is more complicated in order to preserve the order of operations.
 
-   expression := conjunction ("or" conjunction)*
+   expression := expression infixOperator expression
+       | ( "not" | "exists" ) expression
+       | expression "[" expression "]"
+       | "(" expression ")"
+       | variable
+       | string
+       | boolean
+       | number
+    infixOperator := "and" | "or" | "=" | "!=" | "<" | "<=" | ">" | ">="
 
 ### Local Variables
 
@@ -149,7 +157,11 @@ Regex version of `addtextlistener`. `variable name` is set to the matched text.
 
     addtohighlightstrings <args>
 
-This is taken directly from Wrayth. `args` is a list of values
+This is taken directly from Wrayth and should match the functionality from there.
+
+### cleartextlisteners
+
+Removes all text listeners
 
 ### counter
 
@@ -164,9 +176,6 @@ Operators:
 * subtract - Subracts the argument from the operand. Ex. <code>counter subtract 3</code> Results in <code>%c = 12</code>
 * multiply - Multiplies the operand by the argument. Ex. <code>counter multiply 6</code> Results in <code>%c = 72</code>
 * divide - Divides the operand by the argument. Ex. <code>counter divide 5</code> Results in <code>%c = 14</code>
-* modulus - Divides the operand by the argument, and stores the remainder in the operand. Ex. <code>counter modulus 8</code> Results in <code>%c = 6</code>
-* log - Takes the log with the base provided by the argument (default 10) or the operand.
-* ln - Takes the natural log of the operand.
 
 Example:
 
@@ -179,19 +188,27 @@ Example:
     ECHO *****************************
     Return
 
-Also see; [[#MATH]] (Math handles operations on user created variables)
-
 ### debug
 
-    debug <numeric value (1 - 3)>
+    debug <string>
 
-Echos varying levels of your script to screen starting with just setvariables and going up to every line executed. Use with caution, screen scroll becomes horrific in larger scripts!
+Writes a string to the debug log.
+
+### debuglevel
+
+    debuglevel <numeric value (0 - 50)>
+
+Determines how much to send to the debug log.
 
 ### delay
 
     delay <seconds>
 
-Adds a delay of `<seconds>` to the end of every roundtime before continuing on with the next command. Can be a fraction of a second as in `delay 0.5`.  **As of sometime in Feb 2013 this appears to be bugged, will stall the script if used.**
+Same as `pause`, except does not wait for the end of a roundtime.
+
+### deletefromhighlightstrings
+
+Follows the same format as Wrayth.
 
 ### deleteVariable
 
@@ -207,13 +224,9 @@ Caveat: As of the time of this writing it has no impact on the value stored on t
 
 `echo` prints the text to the screen.
 
-### else
+### error
 
-    else <command>
-
-`else` executes `<command>` if the last if condition was false.
-
-Caveat: else cannot contain an action or another if at the time of this writing.
+Sends a message to the debug log with error priority level.
 
 ### exit
 
@@ -221,108 +234,11 @@ Caveat: else cannot contain an action or another if at the time of this writing.
 
 `exit` stops the currently running script.
 
-### getcomponent
-
-    getcomponent <variable> exp <experience name>
-
-`getcomponent` returns the text of the exp requested as seen in the field experience window to `<variable>`
-
-`<experience name>` is the full name as seen when you input exp all.
-
-    SetVariable EXP2CHECK Mechanical Lore
-    GetComponent EXPVALUE exp %EXP2CHECK
-    If %EXPVALUE > 0 then Echo EXPVALUE = >>>%EXPVALUE%<<<
-    If %EXPVALUE < 1 then Echo You're not learning any %EXP2CHECK 
-    Exit
-
-In the above example you get back something like:
-
-    EXP2CHECK = >>>     Mechanical Lore:  567 44% intrigued   <<<<
-
-**Note the inclusion of the spaces on the front and back of the text string.**
-
-OR
-
-    You're not learning any Mechanical Lore
-
-This sub routine, [[SUB_GET-EXP-VALUE]] will return a numerical value of the experince you request to a variable of your choice. This is the number you see that proceeds /34 when you input the DR exp command. Instructions are commented in the code.
-
-### getstatus
-
-    getstatus <status type>
-
-`getStatus` saves the status (true or false) to `<status type>`
-
-    getstatus <variable> <status type>
-
-`getStatus` saves the status (true or false) to `<variable>`
-
-StatusType's = bleeding | dead | hidden | invisible | joined | kneeling | prone | sitting | standing | stunned | webbed
-
-
-    GetStatus standing
-    Echo standing = %standing
-    GetStatus AM_I_SITTING sitting
-    Echo AM_I_SITTING = %AM_I_SITTING
-    exit
- 
-
-### gettime
-
-    gettime <variable>
-
-`gettime` Saves the number of 10ths of a second from the start of January 1, 1970 to `<variable>`
-
-EG:
-
-    GetTime CURRENTTIME1
-    pause 10
-    GetTime CURRENTTIME2
-    math CURRENTTIME2 subtract %CURRENTTIME1
-    ECHO %CURRENTTIME2
-    exit
-
-This should return 100 or very close to it.
-
-### getvital
-
-    getvital <Vital Name>
-
-`getvital` saves the vital value to `<Vital Name>`
-
-    getvital <Variable> <Vital Name>
-
-`getvital` saves the vital value to `<variable>`
-
-Vital Name's = health | mana | stamina | spirit | concentration
-
-    GetVital health
-    Echo health = %health
-    GetVital MYHEALTH health
-    Echo MYHEALTH = %MYHEALTH
-    GetVital mana
-    Echo mana = %mana
-    GetVital MYMANA mana
-    Echo MYMANA = %MYMANA
-    GetVital stamina
-    Echo stamina = %stamina
-    GetVital MYSTAMINA stamina
-    Echo MYSTAMINA = %MYSTAMINA
-    GetVital spirit
-    Echo spirit = %spirit
-    GetVital MYSPIRIT spirit
-    Echo MYSPIRIT = %MYSPIRIT
-    GetVital concentration
-    Echo spirit = %concentration
-    GetVital MYCONCENTRATION concentration
-    Echo MYCONCENTRATION = %MYCONCENTRATION 
-    exit
-
 ### gosub
 
     gosub <label> <argument1> <argument2> .. <argumentN>
 
-`gosub` goes to the `<label>` and stores the first argument in `$1`, the second in `$2`, etc, and the entire list in `$0`.
+`gosub` goes to the `<label>` and stores the first argument in `%1`, the second in `%2`, etc, and the entire list in `args` as a map.
 
 If you want to pass multi word variables enclose them in quotes.
 
@@ -332,11 +248,11 @@ EG:
     Exit
 
     SUB_TEST:
-    ECHO $0
-    ECHO $1
-    ECHO $2
-    ECHO $3
-    ECHO $4
+    ECHO %args
+    ECHO %arg1
+    ECHO %arg2
+    ECHO %arg3
+    ECHO %arg4
     return
 
 $0 = oneword "two words" "three long words" anotherword 
@@ -399,10 +315,6 @@ Example:
     if_# <command>
 
 `if_0` - `if_9` execute `<command>` if the variable associated with that number, `%0` - `%9` is set.
-
-### instant
-
-    instant <command>
 
 This will bypass the normal checks on a command, so that it can happen during RT.
 
@@ -566,79 +478,96 @@ caveat: If you "put .scriptname", it will run the script "scriptname" and exit t
 
 <code>random</code> sets <code>%r</code> to a random value between <code><min></code> and <code><max></code> inclusive.
 
+### removetextlistener
+
+    removetextlistener <name>
+
+Removes all text listeners associated with `name`.
+
 ### return
+
 <code>return</code>
 
 <code>return</code> takes execution back to where it was before the function was called. The state of local variables is returned to what it was before the function was called.
 
 ### run
+
 <code>run <script name></code>
 
 <code>run</code> will attempt to run <code>script name</code> as a script. It is similar to using <code>put .<script name></code> except run will leave the current script active whereas using put would cancel the current running script in favor for the new one.
+
+**This is not yet implemented in Warlock 3**
 
 ### save
 <code>save <value></code>
 
 <code>save</code> stores <code><value></code> into <code>%s</code>.
 
-### setLocalVariable
-<code>setLocalVariable <variableName> <value></code>
+### setvariable
 
-Exactly the same as setVariable, except works on local variables rather than global variables.
+    setVariable <variableName> <value>
 
-### setVariable
-<code>setVariable <variableName> <value></code>
-
-<code>setVariable</code> stores <code><value></code> into <code><variableName></code>.
+`setVariable` stores `<value>` into `variableName`.
 
 Caveat: As of the time this was written, we do not store variables on the server.
 
 ### shift
-<code>shift</code>
 
-<code>shift</code> removes the first argument and moves all of the others down one place. <code>%2</code> becomes <code>%1</code>, etc.
+    shift
 
-<code>shift local</code> does the same thing to $1, $2, etc. instead of %1, %2, etc.
+Removes the first argument and moves all of the others down one place. <code>%2</code> becomes <code>%1</code>, etc.
 
 ### timer
-<code>timer (start|stop|clear) (optional variable)</code>
 
-<code>timer</code> uses <code>%t</code> to keep track of elapsed time, unless a variable is specified. <code>start</code> begins/resumes the timer. <code>stop</code> pauses the timer. <code>clear</code> resets the timer to 0.
+    timer (start|stop|clear)
+
+Uses variable `%t` to keep track of elapsed time. `start` begins/resumes the timer. `stop` pauses the timer. `clear` resets the timer to 0.
+
+### unsetlocal
+
+    unsetlocal <variableName>
+
+Unsets the local variable `variableName`.
+
+### unsetvar
+
+    unsetvar <variableName>
+
+Unsets the global script variable `variableName`.
+
+### var
+
+    var <variableName> <value>
+
+Sets global script varible `variableName` to `value`.
 
 ### wait
-<code>wait</code>
 
-<code>wait</code> halts execution until a prompt is received.
+    wait
+
+Halts execution until a prompt is received.
 
 ### waitfor
-<code>waitfor <text></code>
 
-<code>waitfor</code> halts execution until <code><text></code> is received.
+    waitfor <text>
+
+`waitfor` halts execution until `<text>` is received.
 
 ### waitforre
-<code>waitforre <regex></code>
 
-<code>waitforre</code> is identical to <code>waitfor</code> except it takes a regular expression and the groups are stored like <code>matchre</code>.
+    waitforre <regex>
+
+`waitforre` is identical to `waitfor` except it takes a regular expression and the groups are stored like `matchre`.
 
 ## Predefined Variables
 
 * %t - variable used by the timer
-* %c - variable used by <code>count</code>
-* %s - variable modified by <code>save</code>
-* %r - variable modified by <code>random</code>
+* %c - variable used by `count`
+* %s - variable modified by `save`
+* %r - variable modified by `random`
 * %rt - time remaining on the roundtime
-* %roundtime - alias to %rt
-* %monstercount - contains the number of monster-bold things in the room, that includes monsters, familiars, dead monsters, alfar avengers, etc. You must have monsterBold set for this to work. If it's not set, this will always be 0.
-* %rhand - contents of the right hand (returns "Empty" if nothing in hand)
-* %lhand - contents of the left hand (returns "Empty" if nothing in hand)
-* %spell - spell currently being prepared (returns "None" if no spell is being prepared)
-* %roomdesc - description of current room (maybe room last looked at)
-* %roomexits - room exits
-* %roomplayers - uh, players in the room (the expression [If %roomplayers = " "] is true if there are no players visible in the room)
-* %roomobjects - you know... stuff on the ground and also critters in the room.
-* %roomtitle - As of 3/11/10 if the room title is [Crossing Bank] this will return (without the quotes) "Room - Crossing Bank"
-* %lastcommand - The last command sent to the server
-* %character - The named of the current character you're playing.
+* %properties - map variable containing various changing elements. %properties["roundtime"] contains the current roundtime.
+* %components - map variable containing the stream components. %components["exp value"] contains the current value of the stream components for the exp of "value".
 
 <pre>
 [Mistwood Forest, Treetop]
