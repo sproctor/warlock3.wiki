@@ -74,6 +74,7 @@ The result of this would be printing "Hello, World." followed by "Good-bye".
 
 If the expression evaluates to true, the command is run. Expressions are rather complicated so I'll just put the definition here and try to use them in the examples. This is not a real definition, just an approximation. The actual definition is more complicated in order to preserve the order of operations.
 
+```
    expression := expression infixOperator expression
        | ( "not" | "exists" ) expression
        | expression "[" expression "]"
@@ -83,6 +84,7 @@ If the expression evaluates to true, the command is run. Expressions are rather 
        | boolean
        | number
     infixOperator := "and" | "or" | "=" | "!=" | "<" | "<=" | ">" | ">="
+```
 
 ### Local Variables
 
@@ -313,10 +315,6 @@ Example:
     if_# <command>
 
 `if_0` - `if_9` execute `<command>` if the variable associated with that number, `%0` - `%9` is set.
-
-This will bypass the normal checks on a command, so that it can happen during RT.
-
-    instant put I don't care if this happens during RT
 
 ### match
 
