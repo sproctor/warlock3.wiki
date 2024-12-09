@@ -322,7 +322,7 @@ This will bypass the normal checks on a command, so that it can happen during RT
 
     match <label> <text>
 
-Sets some text to match output against for the next <code>matchwait</code>. When there is a match, execution is restarted at `&lt;label&gt;`. Ex.
+Sets some text to match output against for the next `matchwait`. When there is a match, execution is restarted at `<label>`. Ex.
 
 ```
 match rt Roundtime
@@ -331,7 +331,7 @@ put juggle balls
 matchwait
 
 rt:
-waitRoundTime
+pause
 echo Done juggling.
 exit
 
@@ -349,10 +349,10 @@ The matched groups from regular expressions are stored in the variables $0, $1, 
 
 '''NOTE''' Take care when using capture groups in actions, you can inadvertently pass that capture to a sub. To avoid this you can specify a non-capture with this sytax:
 
-<pre>
+```
 action SetVariable MINDSTATE LOCKED when Overall state of mind:\s+(?:very murky|thick|very thick|dense|very dense)
 action SetVariable MINDSTATE CLEAR when Overall state of mind:\s+(?:clear|fluid|murky)
-</pre>
+```
 
 The "?:" keeps the string inside the parens from becoming the local variable $1
 
