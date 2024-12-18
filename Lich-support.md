@@ -1,5 +1,17 @@
 Lich acts as a mediator between a frontend and the server. It just requires a client to be able to specify a host, port, and key on the command line (which Warlock can do), or to be able to connect to a custom server (which Warlock can't do).
 
-As of November 2023, Lich requires a minor change to support launching native frontends on Linux and MacOS, but it works fine on Windows. See this PR for more info: https://github.com/elanthia-online/lich-5/pull/508
+To use Warlock with Lich, follow these steps:
 
-To use Warlock with Lich, launch Lich in your normal manner, in the "Manual Entry", pick your character as normal, check "Custom launch command", then enter in the command entry: `/opt/warlock3/bin/warlock3 --host localhost --port %port% --key %key%` (for Linux, the path for Windows and MacOS will be slightly different). You can leave the working directory entry blank. Hit Play and Warlock should launch and connect to the game.
+1. Launch the Lich5 launcher in your normal manner.
+2. Choose the "Manual Entry" tab
+3. Fill out your username & password and click connect
+4. Select the character of your choosing. (GS4 not supported currently)
+5. Leave client selection on "Stormfront|Wrayth"
+6. Check "Custom launch command" checkbox and then enter in the command entry appropriate for your OS below:
+* Linux - `/opt/warlock3/bin/warlock3 --host localhost --port %port% --key %key%`
+* Windows - `warlock3 --host localhost --port %port% --key %key%`
+* MacOS - Use Linux but confirm location of warlock3 path.
+7. Leave the working directory entry blank.
+8. Hit Play
+
+Warlock should launch and connect to the game.
