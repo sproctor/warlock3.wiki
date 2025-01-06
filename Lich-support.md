@@ -10,7 +10,7 @@ To use Warlock with Lich, follow these steps:
 6. Check "Custom launch command" checkbox and then enter in the command entry appropriate for your OS below:
 * Linux - `/opt/warlock3/bin/warlock3 --host localhost --port %port% --key %key%`
 * Windows - `warlock3 --host localhost --port %port% --key %key%`
-* MacOS - Use Linux but confirm location of warlock3 path.
+* MacOS - `/Applications/Warlock3.app/Contents/MacOS/Warlock3 --host localhost --port %port% --key %key%`
 7. Leave the working directory entry blank.
 8. Hit Play
 
