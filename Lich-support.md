@@ -5,7 +5,7 @@ To use Warlock with Lich, follow these steps:
 1. Launch the Lich5 launcher in your normal manner.
 2. Choose the "Manual Entry" tab
 3. Fill out your username & password and click connect
-4. Select the character of your choosing. (GS4 not supported currently)
+4. Select the character of your choosing.
 5. Leave client selection on "Stormfront|Wrayth"
 6. Check "Custom launch command" checkbox and then enter in the command entry appropriate for your OS below:
 * Linux - `/opt/warlock3/bin/warlock3 --host localhost --port %port% --key %key%`
