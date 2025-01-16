@@ -16,4 +16,4 @@ To use Warlock with Lich, follow these steps:
 
 Warlock should launch and connect to the game.
 
-Lich commands don't play nicely with our type ahead limiter. You will either need to set the type ahead to 0 (in Settings > General, select the specific character to modify), or an an alias of `;.*` to `/send $0`.
+Lich commands don't play nicely with our type ahead limiter. You will either need to set the type ahead to 0 (in Settings > General, select the specific character to modify), or in Settings > Aliases, add an alias of `;.*` to `/send $0`.
