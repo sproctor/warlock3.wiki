@@ -13,6 +13,7 @@ Use the below method to utilize the Lich Launcher to save credentials and launch
 * MacOS - `/Applications/Warlock3.app/Contents/MacOS/Warlock3 --host localhost --port %port% --key %key%`
 7. Leave the working directory entry blank.
 8. Hit Play
+
 Warlock should launch and connect to the game.
 
 # Connect via Warlock3
@@ -26,6 +27,7 @@ Use the below method to utilize Warlock3 directly to save credentials and launch
 * MacOS - missing working example
 5. Click OK
 6. Hit the enter icon next to character to attempt to connect.
+
 Warlock should now attempt to connect to the game.
 
 # Additional Tips
