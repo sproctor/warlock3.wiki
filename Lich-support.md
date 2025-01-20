@@ -21,7 +21,7 @@ Use the below method to utilize Warlock3 directly to save credentials and launch
 1. Open Warlock3
 2. Select the edit "pencil" icon to the right of the saved credential you wish to have use Lich.
 3. Turn on the Enable slider
-4. Fill in the "Lich/proxy launch command" box, examples below show defaults used for each OS:
+4. Fill in the "Lich/proxy launch command" box for each OS, path to Ruby and Lich5 may need adjust according to location on your computer:
 * Linux - `/home/user/.rbenv/shims/ruby /home/user/lich-5/lich.rbw -g {host}:{port} --stormfront`
 * Windows - `C:\Ruby4Lich5\3.4.1\bin\ruby C:\Ruby4Lich5\Lich5\lich.rbw -g {host}:{port} --stormfront`
 * MacOS - `/Users/user/.rbenv/shims/ruby /Users/user/Desktop/lich-5/lich.rbw -g {host}:{port} --stormfront`
