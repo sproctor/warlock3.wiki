@@ -22,12 +22,21 @@ Use the below method to utilize Warlock3 directly to save credentials and launch
 2. Select the edit "pencil" icon to the right of the saved credential you wish to have use Lich.
 3. Turn on the Enable slider
 4. Fill in the "Lich/proxy launch command" box for each OS, path to Ruby and Lich5 may need adjust according to location on your computer:
-* Linux - `/home/user/.rbenv/shims/ruby /home/user/lich-5/lich.rbw -g {host}:{port} --stormfront --dragonrealms`
-* Linux - `/home/user/.rbenv/shims/ruby /home/user/lich-5/lich.rbw -g {host}:{port} --stormfront --gemstone`
-* Windows - `C:\Ruby4Lich5\3.4.1\bin\ruby C:\Ruby4Lich5\Lich5\lich.rbw -g {host}:{port} --stormfront -dragonrealms`
-* Windows - `C:\Ruby4Lich5\3.4.1\bin\ruby C:\Ruby4Lich5\Lich5\lich.rbw -g {host}:{port} --stormfront --gemstone`
-* MacOS - `/Users/user/.rbenv/shims/ruby /Users/user/Desktop/lich-5/lich.rbw -g {host}:{port} --stormfront --dragonrealms`
-* MacOS - `/Users/user/.rbenv/shims/ruby /Users/user/Desktop/lich-5/lich.rbw -g {host}:{port} --stormfront --gemstone`
+* Linux:
+```
+DragonRealms: /home/user/.rbenv/shims/ruby /home/user/lich-5/lich.rbw -g {host}:{port} --stormfront --dragonrealms
+Gemstone IV:  /home/user/.rbenv/shims/ruby /home/user/lich-5/lich.rbw -g {host}:{port} --stormfront --gemstone
+```
+* Windows:
+```
+DragonRealms: C:\Ruby4Lich5\3.4.1\bin\ruby C:\Ruby4Lich5\Lich5\lich.rbw -g {host}:{port} --stormfront -dragonrealms
+Gemstone IV:  C:\Ruby4Lich5\3.4.1\bin\ruby C:\Ruby4Lich5\Lich5\lich.rbw -g {host}:{port} --stormfront --gemstone
+```
+* MacOS:
+```
+DragonRealms: /Users/user/.rbenv/shims/ruby /Users/user/Desktop/lich-5/lich.rbw -g {host}:{port} --stormfront --dragonrealms
+Gemstone IV:  /Users/user/.rbenv/shims/ruby /Users/user/Desktop/lich-5/lich.rbw -g {host}:{port} --stormfront --gemstone
+```
 5. Click OK
 6. Hit the enter icon next to character to attempt to connect.
 
