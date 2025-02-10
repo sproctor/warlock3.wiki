@@ -16,9 +16,9 @@ Use the below method to utilize the Lich Launcher to save credentials and launch
 
 Warlock should launch and connect to the game.
 
-# Connect via Warlock3
+# Connect via Warlock
 Use the below method to utilize Warlock3 directly to save credentials and launch Lich automatically in the background. Do note, you need to have previously connected to a character and have it show in your list of characters prior to doing these steps.
-1. Open Warlock3
+1. Open Warlock
 2. Select the edit "pencil" icon to the right of the saved credential you wish to have use Lich.
 3. Turn on the Enable slider
 4. Fill in the "Lich/proxy launch command" box for each OS, path to Ruby and Lich5 may need adjust according to location on your computer:
