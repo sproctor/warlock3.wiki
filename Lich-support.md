@@ -29,8 +29,8 @@ Gemstone IV:  /home/user/.rbenv/shims/ruby /home/user/lich-5/lich.rbw -g {host}:
 ```
 * Windows:
 ```
-DragonRealms: C:\Ruby4Lich5\3.4.1\bin\ruby C:\Ruby4Lich5\Lich5\lich.rbw -g {host}:{port} --stormfront -dragonrealms
-Gemstone IV:  C:\Ruby4Lich5\3.4.1\bin\ruby C:\Ruby4Lich5\Lich5\lich.rbw -g {host}:{port} --stormfront --gemstone
+DragonRealms: C:\Ruby4Lich5\3.4.2\bin\ruby C:\Ruby4Lich5\Lich5\lich.rbw -g {host}:{port} --stormfront -dragonrealms
+Gemstone IV:  C:\Ruby4Lich5\3.4.2\bin\ruby C:\Ruby4Lich5\Lich5\lich.rbw -g {host}:{port} --stormfront --gemstone
 ```
 * MacOS:
 ```
