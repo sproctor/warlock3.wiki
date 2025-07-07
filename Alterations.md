@@ -2,7 +2,7 @@ Currently supported alterations include things like: ignores, replacements, and 
 
 It is suggested to use the most exact pattern possible, but you can use wildcards.
 
-# Ignore
+# Ignores
 To ignore the line `You hear a sound like a child weeping as a white glow separates itself from the werebear's body and rises into the heavens.` you can use one of the following options.
 * `You hear a sound like a child weeping as a white glow separates itself from the .* body and rises into the heavens.`
 * `^You hear a sound like a child weeping as a white glow separates itself from the [A-Za-z]+'s body and rises into the heavens\.$`
