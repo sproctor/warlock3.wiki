@@ -39,7 +39,7 @@ Use the below method to utilize Warlock3 directly to save credentials and launch
         ```
         Gemstone IV:
         ```sh
-        {home}/.rbenv/shims/ruby {home}/lich-5/lich.rbw -g {host}:{port} --stormfront --gemstone
+        {home}/.rbenv/shims/ruby {home}/lich-5/lich.rbw -g {host}:{port} --stormfront --gtk
         ```
     * Windows:
 
