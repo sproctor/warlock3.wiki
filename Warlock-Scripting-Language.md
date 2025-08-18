@@ -1,5 +1,7 @@
 We call it WSL for Wizard Scripting Language or Warlock Scripting Language, you decide.
 
+Script files must have the extension "wsl" for Warlock to be able to load them.
+
 ## Overview
 Our scripting language is designed to be a superset of the language from the Wizard and from Wrayth with some minor restrictions on variable names.
 
