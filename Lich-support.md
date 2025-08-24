@@ -35,11 +35,11 @@ Use the below method to utilize Warlock3 directly to save credentials and launch
 
         DragonRealms:
         ```sh
-        {home}/.rbenv/shims/ruby {home}/lich-5/lich.rbw -g {host}:{port} --stormfront --dragonrealms
+        {home}/.rbenv/shims/ruby {home}/lich-5/lich.rbw -g {host}:{port} --stormfront --dragonrealms --gtk
         ```
         Gemstone IV:
         ```sh
-        {home}/.rbenv/shims/ruby {home}/lich-5/lich.rbw -g {host}:{port} --stormfront --gtk
+        {home}/.rbenv/shims/ruby {home}/lich-5/lich.rbw -g {host}:{port} --stormfront --gemstone --gtk
         ```
     * Windows:
 
