@@ -10,9 +10,12 @@ The "instant" keyword has been removed and all commands except "pause", "put", a
 
 The "action" command has been removed. This was originally added for compatibility with Genie scripts. I'm no longer considering adding compatibility with Genie scripts, and "action" was the largest source of bugs in the old scripting engine. "AddTextListener" has been added to replace some of the functionality that "action" provided. "action" requires threading, and I'm not currently intending to add that to WSL scripts. If you need that functionality, it can be achieved with JS.
 
-The status commands have been removed, which included "getcomponent", "getstatus", "gettime", "gettitle", and "getvital". `getcomponent` is replaced by `%components`, `getstatus` and `getvital` are replaced by `%properties`.
+The status commands have been removed, which included "getcomponent", "getstatus", "gettime", "gettitle", and "getvital". `getcomponent` is replaced by `%components`, `getstatus` is now found in `%indicators` and `getvital` currently has no replacement.
 
-The special variables `%roundtime`, `%lhand`, `%rhand`, `%spell`, and `%character` have been removed. The values can be found in `%properties` (rhand is now right, and lhand is now left). The special variables `%roomdesc`, `%roomexits`, `%roomplayers`, and `%roomobjects` have been removed, their values can now be found in `%components`. `%lastcommand` has been removed and does not have a replacement.
+The special variables `%lhand`, `%rhand` were renamed to `%left` and `%right`. The special variables `%roomdesc`, `%roomexits`, `%roomplayers`, and `%roomobjects` have been removed, their values can now be found in `%components`. `%lastcommand` has been removed and does not have a replacement.
+
+Prior to 3.0.119, some values could be read from `%properties`. That synthetic variable has been removed and replaced by individual variables with most of its functionality.
+
 
 ## Additions
 
