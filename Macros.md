@@ -6,7 +6,7 @@ Special characters:
 * \r submits what is currently in the entry box
 * \p delays the macro execution by 1 second
 * @ moves the cursor to its location
-* ? inserts the stored text from \x
+* \? inserts the stored text from \x
 
 Variables can be inserted with %s. Like "attack %target%"
 
@@ -14,10 +14,21 @@ There are a few special commands that can be used by putting them in {}s. Like "
 
 Commands:
 
-* copy - copies the currently selected text to the clipboard (currently only works with entry box, to copy text from the game, highlight the text, right click and select copy)
-* paste - insert contents of the clipboard to the entry box
-* prevhistory - Change the value of the entry box to the previous entry in the history stack
-* nexthistory - Change the value of the entry box to the next entry in the history stack
+* BufferEnd - scroll focused window to end of buffer
+* BufferStart - scroll focused window to start of buffer
+* ClearToEnd - clear text after cursor in entry
+* ClearToStart - clear text before cursor in entry
+* DeleteLastWord - deletes the word before the cursor in the entry
+* LineDown - scroll focused window to down one line
+* LineUp - scroll focused window to up one line
+* MoveCursorToEnd - move cursor to the end of the entry
+* MoveCursorToStart - move cursor to the start of the entry
+* NextHistory - Change the value of the entry box to the next entry in the history stack
+* PageDown - scrolls the focused window down one page
+* PageUp - scrolls the focused window up one page
+* PrevHistory - Change the value of the entry box to the previous entry in the history stack
 * stopscript - Stops any running scripts
 * pausescript - Pauses or resumes any running scripts
 * repeatlast - Send the last command again
+* returnorrepeatlast - Repeats last command if the entry is empty, otherwise submits the entry
+* repeatsecondtolast - repeats the command 2 back in the history stack
