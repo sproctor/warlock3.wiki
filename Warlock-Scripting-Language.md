@@ -348,7 +348,7 @@ exit
 
     matchre <label> <regex>
 
-This follows very closely to `match`, except rather than matching with text, it matches with a regular expression. For constructing regular expressions, please see [Java Patterns](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html). They must be given in the form: <code>/text to match/</code> with an optional trailing i for case insensitive patterns. You may find downloading and useing [http://www.ultrapico.com/Expresso.htm this tool] of high value in attempting to understand and trouble shoot regular expressions.
+This follows very closely to `match`, except rather than matching with text, it matches with a regular expression. For constructing regular expressions, please see [Java Patterns](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html). They must be given in the form: <code>/text to match/</code> with an optional trailing i for case insensitive patterns. You may find [this tool](http://www.ultrapico.com/Expresso.htm) of high value in attempting to understand and troubleshoot regular expressions.
 
 The matched groups from regular expressions are stored in the variable `%match`. `%match[0]` is the entire match, `%match[1]` is the first group, etc. See the page on Java Patterns for more information about groups.
 
