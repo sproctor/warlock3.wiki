@@ -68,7 +68,6 @@ Functions are very much like labels. They are defined by labels, but instead of 
 
 The result of this would be printing "Hello, World." followed by "Good-bye".
 
-**IMPORTANT** See NOTE under [[#Matchre|Matchre]]
 
 ### Conditions and expression
 
