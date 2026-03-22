@@ -73,6 +73,7 @@ The result of this would be printing "Hello, World." followed by "Good-bye".
 ### Conditions and expression
 
     if <expression> then <command>
+    else <command>
 
 If the expression evaluates to true, the command is run. Expressions are rather complicated so I'll just put the definition here and try to use them in the examples. This is not a real definition, just an approximation. The actual definition is more complicated in order to preserve the order of operations.
 
@@ -103,12 +104,6 @@ Local variables are scoped to their function. They can be accessed, but not chan
 
 They output of this sequence would be "The value in var1 is bar" followed by "The value in var1 is foo".
 
-### Conditionals
-
-Sometimes you need to know whether a condition is true before deciding what to do. The if/then/else construct allows you to do this. It's done in the form: <code>if <condition> then <expression></code>. Any subsequent command starting with "else" will be executed on if the "if" condition evaluates to false. Ex.
-
-    if %components[roomplayers] contains "Eanur" then put say Hello, Eanur
-    else put say I really wish Eanur were here.
 
 ### Text listeners
 
