@@ -348,23 +348,15 @@ exit
 
     matchre <label> <regex>
 
-This follows very closely to `match`, except rather than matching with text, it matches with a regular expression. For constructing regular expressions, please see [http://java.sun.com/j2se/1.5.0/docs/api/java/util/regex/Pattern.html Java Patterns]. They must be given in the form: <code>/text to match/</code> with an optional trailing i for case insensitive patterns. You may find downloading and useing [http://www.ultrapico.com/Expresso.htm this tool] of high value in attempting to understand and trouble shoot regular expressions.
+This follows very closely to `match`, except rather than matching with text, it matches with a regular expression. For constructing regular expressions, please see [Java Patterns](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html). They must be given in the form: <code>/text to match/</code> with an optional trailing i for case insensitive patterns. You may find downloading and useing [http://www.ultrapico.com/Expresso.htm this tool] of high value in attempting to understand and trouble shoot regular expressions.
 
-The matched groups from regular expressions are stored in the variables $0, $1, etc. $0 is the entire match, $1 is the first group, etc. See the page on Java Patterns for more information about groups.
-
-'''NOTE''' Take care when using capture groups in actions, you can inadvertently pass that capture to a sub. To avoid this you can specify a non-capture with this sytax:
-
-```
-action SetVariable MINDSTATE LOCKED when Overall state of mind:\s+(?:very murky|thick|very thick|dense|very dense)
-action SetVariable MINDSTATE CLEAR when Overall state of mind:\s+(?:clear|fluid|murky)
-```
-
-The "?:" keeps the string inside the parens from becoming the local variable $1
+The matched groups from regular expressions are stored in the variable `%match`. `%match[0]` is the entire match, `%match[1]` is the first group, etc. See the page on Java Patterns for more information about groups.
 
 Practical example of regular expression matching;
 
 Example assumes you've set the variable DIR2GO in previous code
-<pre>
+
+```
 MOVE2NEW-ROOMW:
 Pause
 MOVE2NEW-ROOM:
@@ -376,7 +368,7 @@ put %DIR2GO
 MatchWait 5
 ECHO ~~~ Match Failed MOVE2NEW-ROOM:
 GoTo GET-MOVE-DIR
-</pre>
+```
 
 ### matchwait
 <code>matchwait <timeout></code>
