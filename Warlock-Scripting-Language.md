@@ -323,6 +323,32 @@ Example:
 
 `if_0` - `if_9` execute `<command>` if the variable associated with that number, `%0` - `%9` is set.
 
+
+### info
+
+    info <debug message>
+
+Prints a message if debuglevel is at least `info`.
+
+### local
+
+    local <name> <value>
+
+Sets a local variable to the given value.
+
+### log
+
+    log <level> <message>
+
+Prints a debug message if the debuglevel is at least `level`.
+
+### mapadd
+
+    mapadd <variable> <key> <value>
+
+Ex. `mappadd foo bar baz` `%foo[bar]` would be set to "baz"
+
+
 ### match
 
     match <label> <text>
@@ -343,6 +369,7 @@ exit
 error:
 exit
 ```
+
 
 ### matchre
 
@@ -375,44 +402,6 @@ GoTo GET-MOVE-DIR
 
 <code>matchwait</code> waits until one of the <code>match</code>es matches some text. An optional argument of timeout will force the matchwait to stop waiting after the given number of seconds and continue execution.
 
-### math
-<code>math <operand> <operator> <argument></code>
-
-<code>math</code> is identical to <code>counter</code>, except the result is stored in <code><operand></code> rather than <code>%c</code>.
-
-<pre>
-SUB_CALCRUNTIME:
-SetVariable TIMENUM %t
-SetVariable NUMINT %TIMENUM
-SetVariable NUM %TIMENUM
-Math NUM Modulus 60
-Setvariable CNTSEC %NUM
-Math NUMINT subtract %NUM
-Math NUMINT divide 60
-SetVariable CNTMIN %NUMINT
-Pause
-ECHO **********************************************
-ECHO Running for %CNTMIN% minutes, %CNTSEC seconds.
-ECHO **********************************************
-Return
-</pre>
-
-<pre>
-This ones a little easier to digest maybe...
-**********************************************
-
-SetVariable CRITTER-COUNT %monstercount
-SetVariable DEAD-NUM 0
-ECHO roomobjects = %roomobjects
-If %roomobjects contains "appears dead" then SetVariable DEAD-NUM 1
-ECHO DEAD-NUM = %DEAD-NUM
-Math CRITTER-COUNT subtract %DEAD-NUM
-ECHO CRITTER-COUNT = %CRITTER-COUNT
-DeleteVariable DEAD-NUM
-If %CRITTER-COUNT < 1 then return
-Else put retreat
-return
-</pre>
 
 ### move
 <code>move <direction></code>
@@ -468,10 +457,37 @@ return
 
 caveat: If you "put .scriptname", it will run the script "scriptname" and exit the current running script. This is for backwards compatibility with how stormfront does things. If you want to run the scripts concurrently, see the Run command.
 
+
+### play
+
+    play <path to sound file>
+
+Plays a .wav file. Other formats may or may not be supported.
+
+### print
+
+    print <stream> <message>
+
+Displays `message` in the given stream.
+
+### put
+
+    put <command>
+
+Sends `command` to the server.
+
+
 ### random
 <code>random <min> <max></code>
 
 <code>random</code> sets <code>%r</code> to a random value between <code><min></code> and <code><max></code> inclusive.
+
+### run
+
+    run <script name>
+
+Runs the script
+
 
 ### removetextlistener
 
@@ -504,6 +520,13 @@ Removes all text listeners associated with `name`.
 
 Exactly the same `put` except does not wait for round time.
 
+
+### setarray
+
+    setarray <name> <arg1> <arg2..argN>
+
+Populates a variable with an array of the given values.
+
 ### setvariable
 
     setVariable <variableName> <value>
@@ -523,6 +546,13 @@ Removes the first argument and moves all of the others down one place. <code>%2<
     timer (start|stop|clear)
 
 Uses variable `%t` to keep track of elapsed time. `start` begins/resumes the timer. `stop` pauses the timer. `clear` resets the timer to 0.
+
+### typeahead
+
+    typeahead <number>
+
+Sets the allowed amount of typeahead commands to the given value. Default is 1.
+
 
 ### unsetlocal
 
@@ -566,9 +596,15 @@ Halts execution until a prompt is received.
 * %c - variable used by `count`
 * %s - variable modified by `save`
 * %r - variable modified by `random`
-* %rt - time remaining on the roundtime
-* %properties - map variable containing various changing elements. %properties["roundtime"] contains the current roundtime.
+* %roundtime - time remaining on the roundtime
+* %casttime - time remaining on the casttime
+* %right - right hand contents
+* %left - left hand contents
+* %spell - spell contents
+* %character - character name
 * %components - map variable containing the stream components. %components["exp Appraisal"] contains the current value of the stream components for the exp of "Appraisal".
+* %indicators - The indicators (icons for standing, etc)
+* variables - A map of all of the variables (probably useless, but why not?)
 
 <pre>
 [Mistwood Forest, Treetop]
