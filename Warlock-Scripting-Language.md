@@ -157,6 +157,12 @@ When `string` matches part of a line, `variable name` is set to the entire line.
 
 Regex version of `addtextlistener`. `variable name` is set to the matched text.
 
+### addtohighlightnames
+
+    addtohighlightstrings <args>
+
+This is taken directly from Wrayth and should match the functionality from there.
+
 ### addtohighlightstrings
 
     addtohighlightstrings <args>
@@ -210,6 +216,10 @@ Determines how much to send to the debug log.
 
 Same as `pause`, except does not wait for the end of a roundtime.
 
+### deletefromhighlightnames
+
+Follows the same format as Wrayth.
+
 ### deletefromhighlightstrings
 
 Follows the same format as Wrayth.
@@ -258,6 +268,7 @@ EG:
     ECHO 4 = %args[4]
     return
 
+0 = oneword "two words" "three long words" anotherword
 1 = oneword 
 2 = two words 
 3 = three long words 
