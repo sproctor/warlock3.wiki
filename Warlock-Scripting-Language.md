@@ -256,10 +256,10 @@ EG:
     Exit
 
     SUB_TEST:
-    ECHO 1 = %args[1]
-    ECHO 2 = %args[2]
-    ECHO 3 = %args[3]
-    ECHO 4 = %args[4]
+    ECHO 1 = %{args[1]}
+    ECHO 2 = %{args[2]}
+    ECHO 3 = %{args[3]}
+    ECHO 4 = %{args[4]}
     return
 
 0 = oneword "two words" "three long words" anotherword
@@ -346,7 +346,7 @@ Prints a debug message if the debuglevel is at least `level`.
 
     mapadd <variable> <key> <value>
 
-Ex. `mappadd foo bar baz` `%foo[bar]` would be set to "baz"
+Ex. `mappadd foo bar baz` `%{foo[bar]}` would be set to "baz"
 
 
 ### match
@@ -377,7 +377,7 @@ exit
 
 This follows very closely to `match`, except rather than matching with text, it matches with a regular expression. For constructing regular expressions, please see [Java Patterns](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html). They must be given in the form: <code>/text to match/</code> with an optional trailing i for case insensitive patterns. You may find [this tool](http://www.ultrapico.com/Expresso.htm) of high value in attempting to understand and troubleshoot regular expressions.
 
-The matched groups from regular expressions are stored in the variable `%match`. `%match[0]` is the entire match, `%match[1]` is the first group, etc. See the page on Java Patterns for more information about groups.
+The matched groups from regular expressions are stored in the variable `%match`. `%{match[0]}` is the entire match, `%{match[1]}` is the first group, etc. See the page on Java Patterns for more information about groups.
 
 Practical example of regular expression matching;
 
