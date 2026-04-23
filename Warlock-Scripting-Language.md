@@ -56,7 +56,7 @@ Labels may only contain letters, underscores, periods, and digits, but they don'
 
 ### Functions
 
-Functions are very much like labels. They are defined by labels, but instead of using "goto" to jump to them, you use "gosub". "gosub" can be passed any number of arguments, which will be stored in "%arg1", "%arg2", etc with the entire list being stored as a map in "%args". "return" brings execution back to the command after you called the function. Ex.
+Functions are very much like labels. They are defined by labels, but instead of using `goto` to jump to them, you use `gosub`. `gosub` can be passed any number of arguments, which will be stored in `%arg1`, `%arg2`, etc with the entire list being stored as a map in `%args`, and the raw string will be stored in `%argStr`. "return" brings execution back to the command after you called the function. Ex.
 
     gosub printHello World
     echo Good-bye
@@ -90,7 +90,7 @@ If the expression evaluates to true, the command is run. Expressions are rather 
 
 ### Local Variables
 
-Local variables are scoped to their function. They can be accessed, but not changed from another function. "%arg<N>" and "%args" are local variables. Other local variables can be set with the "local" command. Ex.
+Local variables are scoped to their function. They can be accessed, but not changed from another function. `%arg<N>` and `%args` are local variables. Other local variables can be set with the "local" command. Ex.
 
     local var1 foo
     gosub testing
@@ -256,10 +256,11 @@ EG:
     Exit
 
     SUB_TEST:
-    ECHO 1 = %{args[1]}
-    ECHO 2 = %{args[2]}
-    ECHO 3 = %{args[3]}
-    ECHO 4 = %{args[4]}
+    ECHO 0 = %argStr
+    ECHO 1 = %{args[0]}
+    ECHO 2 = %{args[1]}
+    ECHO 3 = %{args[2]}
+    ECHO 4 = %{args[3]}
     return
 
 0 = oneword "two words" "three long words" anotherword
