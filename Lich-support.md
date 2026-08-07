@@ -12,9 +12,9 @@ Use the below method to utilize the Lich Launcher to save credentials and launch
         ```sh
         /usr/bin/warlock --host localhost --port %port% --key %key%
         ```
-    * Windows:
+    * Windows (be sure to change the user name in path):
         ```
-        warlock --host localhost --port %port% --key %key%
+        C:\Users\ReplaceUser\AppData\Local\Programs\warlock\warlock.exe --host localhost --port %port% --key %key%
         ```
     * MacOS:
         ```sh
