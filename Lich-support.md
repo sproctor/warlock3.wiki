@@ -45,7 +45,7 @@ Use the below method to utilize Warlock3 directly to save credentials and launch
 
         DragonRealms:
         ```
-        C:\Ruby4Lich5\3.4.2\bin\ruby C:\Ruby4Lich5\Lich5\lich.rbw -g {host}:{port} --stormfront -dragonrealms
+        C:\Ruby4Lich5\3.4.2\bin\ruby C:\Ruby4Lich5\Lich5\lich.rbw -g {host}:{port} --stormfront --dragonrealms
         ```
         Gemstone IV:
         ```
